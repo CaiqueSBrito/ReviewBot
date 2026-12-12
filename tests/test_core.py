@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from reviewbot.core import (
-    BOT_LOGIN, MARKER, _http_json, added_lines, ai_review,
+    BOT_LOGIN, MARKER, _current_pr, _http_json, added_lines, ai_review,
     deterministic_review, render_comment, upsert_comment,
 )
 
@@ -27,6 +27,16 @@ diff --git a/lib.py b/lib.py
 
 
 class DiffReviewTests(unittest.TestCase):
+    def test_only_review_unambiguous_live_pr_at_ci_revision(self):
+        pr = {"number": 7, "state": "open", "draft": False, "head": {"sha": "abc"},
+              "base": {"repo": {"full_name": "org/repo"}}}
+        self.assertEqual(_current_pr([pr], "org/repo", "abc"), 7)
+        self.assertIsNone(_current_pr([pr], "org/repo", "old"))
+        self.assertIsNone(_current_pr([pr], "other/repo", "abc"))
+        self.assertIsNone(_current_pr([pr, dict(pr, number=8)], "org/repo", "abc"))
+        for change in [{"draft": True}, {"state": "closed"}]:
+            self.assertIsNone(_current_pr([pr | change], "org/repo", "abc"))
+
     def test_maps_added_lines_and_skips_deleted_lines(self):
         self.assertEqual(added_lines(DIFF)[:3], [
             ("app.py", 5, "print('inspect')"),

@@ -10,16 +10,16 @@ A diff containing an added `print(...)` produces a low-severity â€œDebug outputâ
 
 ## Architecture and trust boundaries
 
-1. `.github/workflows/review.yml` runs for opened, reopened, synchronized, or ready-for-review PRs. Drafts are skipped. A per-PR concurrency group prevents simultaneous stale comment updates.
-2. The workflow uses `pull_request_target` so a narrowly scoped `GITHUB_TOKEN` can update the PR issue comment, including on eligible fork PRs. **This trigger is privileged.** The workflow checks out exactly the PR base SHA, never the PR head; it never installs or runs PR-provided code. ReviewBot obtains the diff through GitHub's API, caps it at 300 KB, and treats it as untrusted input. Do not add steps that check out the head, source scripts from the diff, or evaluate diff text.
+1. `CI` tests pull requests with read-only permissions. When CI completes, `review.yml` runs separately via `workflow_run`. It resolves the upstream commit through the GitHub API, skipping draft, closed, stale or ambiguous PRs. It checks the head again before posting.
+2. **The second workflow is privileged.** It checks out only the trusted default-branch revision, never the PR head. It does not download CI artifacts, restore caches, or execute PR code. ReviewBot reads the diff through GitHub's API, caps it at 300 KB, and treats it as untrusted input. Keep the two jobs isolated.
 3. Python runs deterministic checks locally. The same Actions token is used to call the GitHub Models inference endpoint with `models: read`; no user API key is needed. The prompt explicitly treats diff text as data, and model output is bounded, checked against added line numbers, and stripped of markup before display. Model safeguards are not a security boundary.
 4. The bot finds its comment using a stable HTML marker and patches that comment on subsequent PR updates, creating it only when absent. This avoids a new bot comment on every synchronize event.
 
-Permissions are limited to `contents: read` (base checkout), `pull-requests: read` (PR diff), `issues: write` (comment), and `models: read` (inference). The runner uses the repository's standard GitHub-hosted runner; no PR secrets are exposed. GitHub organization/repository policy may disable Models or restrict token access for fork-originated runs; in that case the deterministic checks still run and the comment clearly says AI was unavailable. The workflow deliberately does not use `pull_request` because its token is read-only for many fork PRs, and does not use a PAT or `workflow_run` hand-off.
+Review permissions: `contents: read` (trusted checkout), `pull-requests: read` (metadata and diff), `issues: write` (comment), and `models: read` (inference). If GitHub Models is unavailable, the comment explicitly reports deterministic-only results. No PAT is required.
 
 ## Use in a repository
 
-Copy `reviewbot/` and `.github/workflows/review.yml` into the target repository. The workflow assumes the trusted base revision contains that code. Ensure GitHub Models is available to Actions and that the workflow's `models: read` permission is permitted by repository policy. GitHub Actions must be enabled. No third-party Python dependencies are required.
+Copy `reviewbot/` and `.github/workflows/review.yml` onto the default branch. Set `workflows: [CI]` to the name of your read-only pull request workflow. Enable Actions and allow `models: read` for model-assisted review. No third-party Python dependencies are required.
 
 ## Local CLI
 

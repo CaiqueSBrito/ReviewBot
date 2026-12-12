@@ -185,16 +185,31 @@ def upsert_comment(api_url: str, token: str, repo: str, number: int, body: str) 
         _http_json(base, token, "POST", {"body": body})
 
 
+def _current_pr(pulls: list[dict], repo: str, sha: str) -> int | None:
+    matches = [
+        pr["number"] for pr in pulls
+        if pr["state"] == "open" and not pr["draft"]
+        and pr["head"]["sha"] == sha and pr["base"]["repo"]["full_name"] == repo
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
 def run_github() -> int:
     token = os.environ["GITHUB_TOKEN"]
     repo = os.environ["GITHUB_REPOSITORY"]
     event_path = os.environ["GITHUB_EVENT_PATH"]
     with open(event_path, encoding="utf-8") as f:
         event = json.load(f)
-    number = event.get("pull_request", {}).get("number")
-    if not isinstance(number, int):
-        raise ValueError("Workflow event did not contain a pull request number")
+    run = event["workflow_run"]
+    sha = run["head_sha"]
+    if run["event"] != "pull_request" or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Expected a pull request CI run with a commit SHA")
     api_url = os.getenv("GITHUB_API_URL", "https://api.github.com")
+    pulls = _http_json(f"{api_url}/repos/{repo}/commits/{sha}/pulls", token)
+    number = _current_pr(pulls, repo, sha)
+    if number is None:
+        print("No unique open, non-draft PR for this head revision; skipping.")
+        return 0
     diff = fetch_diff(api_url, token, repo, number)
     findings = deterministic_review(diff)
     ai_status = "skipped (GitHub returned no diff)" if not diff.strip() else "unavailable; deterministic checks only"
@@ -206,7 +221,9 @@ def run_github() -> int:
         except (OSError, TimeoutError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             ai_status = f"unavailable; deterministic checks only ({type(exc).__name__})"
     findings = _dedupe(findings)[:MAX_FINDINGS]
-    upsert_comment(api_url, token, repo, number, render_comment(findings, ai_status))
+    latest = _http_json(f"{api_url}/repos/{repo}/pulls/{number}", token)
+    if _current_pr([latest], repo, sha) == number:
+        upsert_comment(api_url, token, repo, number, render_comment(findings, ai_status))
     return 0
 
 

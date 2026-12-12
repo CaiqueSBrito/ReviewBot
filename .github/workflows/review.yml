@@ -1,25 +1,26 @@
 name: Review pull request
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 permissions:
   contents: read
   pull-requests: read
   issues: write
   models: read
 concurrency:
-  group: reviewbot-${{ github.event.pull_request.number }}
+  group: reviewbot-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 jobs:
   review:
-    if: github.event.pull_request.draft == false
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Checkout only the trusted base revision, never the PR head.
+      # workflow_run uses the default branch. Never load upstream artifacts or PR code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -28,7 +29,4 @@ jobs:
       - name: Run trusted base implementation
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
-          GITHUB_API_URL: ${{ github.api_url }}
         run: python3 -m reviewbot.action
