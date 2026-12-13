@@ -15,7 +15,7 @@ A diff containing an added `print(...)` produces a low-severity â€œDebug outputâ
 3. Python runs deterministic checks locally. The same Actions token is used to call the GitHub Models inference endpoint with `models: read`; no user API key is needed. The prompt explicitly treats diff text as data, and model output is bounded, checked against added line numbers, and stripped of markup before display. Model safeguards are not a security boundary.
 4. The bot finds its comment using a stable HTML marker and patches that comment on subsequent PR updates, creating it only when absent. This avoids a new bot comment on every synchronize event.
 
-Review permissions: `contents: read` (trusted checkout), `pull-requests: read` (metadata and diff), `issues: write` (comment), and `models: read` (inference). If GitHub Models is unavailable, the comment explicitly reports deterministic-only results. No PAT is required.
+Review permissions: `contents: read` (trusted checkout), `pull-requests: write` (metadata, diff and PR comment), and `models: read` (inference). If GitHub Models is unavailable, the comment explicitly reports deterministic-only results. No PAT is required.
 
 ## Use in a repository
 

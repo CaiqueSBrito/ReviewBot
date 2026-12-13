@@ -219,7 +219,8 @@ def run_github() -> int:
             findings.extend(ai_review(diff, ai_token))
             ai_status = "completed via GitHub Models"
         except (OSError, TimeoutError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
-            ai_status = f"unavailable; deterministic checks only ({type(exc).__name__})"
+            reason = f"HTTP {exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+            ai_status = f"unavailable; deterministic checks only ({reason})"
     findings = _dedupe(findings)[:MAX_FINDINGS]
     latest = _http_json(f"{api_url}/repos/{repo}/pulls/{number}", token)
     if _current_pr([latest], repo, sha) == number:
