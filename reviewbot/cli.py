@@ -1,4 +1,4 @@
-"""Local offline/AI-assisted CLI."""
+"""Offline deterministic / OpenRouter-assisted CLI."""
 from __future__ import annotations
 
 import argparse
@@ -11,8 +11,7 @@ from .core import ai_review, deterministic_review, render_comment, _dedupe, MAX_
 def main() -> int:
     parser = argparse.ArgumentParser(description="Review a unified diff without executing it.")
     parser.add_argument("diff", help="Path to a unified diff, or - for stdin")
-    parser.add_argument("--ai", action="store_true", help="Also request GitHub Models (requires GITHUB_TOKEN with models:read)")
-    parser.add_argument("--model", default="openai/gpt-4o-mini")
+    parser.add_argument("--ai", action="store_true", help="Also request OpenRouter (requires OPENROUTER_API_KEY)")
     args = parser.parse_args()
     stream = sys.stdin.buffer if args.diff == "-" else open(args.diff, "rb")
     try:
@@ -26,15 +25,15 @@ def main() -> int:
     findings = deterministic_review(diff)
     status = "not requested; deterministic checks only"
     if args.ai:
-        token = os.getenv("GITHUB_TOKEN")
+        token = os.getenv("OPENROUTER_API_KEY")
         if token:
             try:
-                findings.extend(ai_review(diff, token, args.model))
-                status = "completed via GitHub Models"
+                findings.extend(ai_review(diff, token))
+                status = "completed via OpenRouter"
             except (OSError, TimeoutError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
                 status = f"unavailable; deterministic checks only ({type(exc).__name__})"
         else:
-            status = "unavailable (GITHUB_TOKEN not set); deterministic checks only"
+            status = "unavailable (OPENROUTER_API_KEY not set); deterministic checks only"
     print(render_comment(_dedupe(findings), status))
     return 0
 

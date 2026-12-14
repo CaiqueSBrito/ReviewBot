@@ -6,7 +6,6 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  models: read
 concurrency:
   group: reviewbot-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
@@ -14,7 +13,7 @@ jobs:
   review:
     if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       # workflow_run uses the default branch. Never load upstream artifacts or PR code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -28,4 +27,5 @@ jobs:
       - name: Run trusted base implementation
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ github.event.workflow_run.head_repository.full_name == github.repository && secrets.OPENROUTER_API_KEY || '' }}
         run: python3 -m reviewbot.action

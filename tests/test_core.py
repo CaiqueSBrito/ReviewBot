@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from reviewbot.core import (
-    BOT_LOGIN, MARKER, _current_pr, _http_json, added_lines, ai_review,
+    BOT_LOGIN, MARKER, Finding, _current_pr, _dedupe, _http_json, added_lines, ai_review,
     deterministic_review, render_comment, upsert_comment,
 )
 
@@ -53,6 +53,12 @@ class DiffReviewTests(unittest.TestCase):
         ])
         self.assertTrue(all(f.suggestion for f in findings))
 
+    def test_rule_takes_precedence_only_on_the_same_line_and_file(self):
+        rule = deterministic_review(DIFF)[0]
+        duplicate = Finding("low", 5, "Noise", "Delete it", "AI", "app.py")
+        other = Finding("high", 5, "Wrong unit", "Convert units", "AI", "other.py")
+        self.assertEqual(_dedupe([rule, duplicate, other]), [rule, other])
+
     def test_broad_except_is_reported(self):
         findings = deterministic_review("diff --git a/a.py b/a.py\n+++ b/a.py\n@@ -0,0 +1,4 @@\n+try:\n+    work()\n+except Exception:\n+    pass\n")
         self.assertEqual([(f.line, f.title) for f in findings], [(3, "Broad exception handler")])
@@ -71,8 +77,11 @@ class DiffReviewTests(unittest.TestCase):
             {"severity": "medium", "path": "app.py", "line": 5, "title": "[click](url) @user https://x.invalid <x>", "suggestion": "do `safe`"},
         ]})}}]}
         mocked.return_value.__enter__.return_value.read.return_value = json.dumps(response).encode()
-        with patch.dict(os.environ, {"REVIEWBOT_MODELS_URL": "https://models.invalid"}):
-            result = ai_review(DIFF, "fake-token")
+        result = ai_review(DIFF, "openrouter-secret")
+        request = mocked.call_args.args[0]
+        self.assertEqual(request.full_url, "https://openrouter.ai/api/v1/chat/completions")
+        self.assertEqual(request.get_header("Authorization"), "Bearer openrouter-secret")
+        self.assertEqual(json.loads(request.data)["model"], "google/gemini-2.5-flash-lite")
         self.assertEqual(len(result), 1)
         self.assertEqual((result[0].path, result[0].line), ("app.py", 5))
         body = render_comment(result, "completed")
@@ -80,6 +89,13 @@ class DiffReviewTests(unittest.TestCase):
         self.assertNotIn("@user", body)
         self.assertNotIn("https://x.invalid", body)
         self.assertNotIn("`safe`", body)
+
+    @patch("reviewbot.core.urllib.request.urlopen")
+    def test_ai_rejects_oversized_additions_before_network(self, mocked):
+        diff = "diff --git a/a.py b/a.py\n+++ b/a.py\n@@ -0,0 +1 @@\n+" + "x" * 7000
+        with self.assertRaises(ValueError):
+            ai_review(diff, "key")
+        mocked.assert_not_called()
 
     @patch("reviewbot.core._http_json")
     def test_comment_marker_updates_only_bot_comment(self, request):
