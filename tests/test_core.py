@@ -81,7 +81,7 @@ class DiffReviewTests(unittest.TestCase):
         request = mocked.call_args.args[0]
         self.assertEqual(request.full_url, "https://openrouter.ai/api/v1/chat/completions")
         self.assertEqual(request.get_header("Authorization"), "Bearer openrouter-secret")
-        self.assertEqual(json.loads(request.data)["model"], "google/gemini-2.5-flash-lite")
+        self.assertEqual(json.loads(request.data)["model"], "openai/gpt-4.1-nano")
         self.assertEqual(len(result), 1)
         self.assertEqual((result[0].path, result[0].line), ("app.py", 5))
         body = render_comment(result, "completed")

@@ -1,6 +1,6 @@
 # ReviewBot
 
-ReviewBot is a Python 3.12+ GitHub Action that reviews pull requests and maintains one comment per PR. It combines deterministic checks with optional OpenRouter inference using `google/gemini-2.5-flash-lite`. Findings include severity, file, new-file line, a short explanation, and a suggested next step. A human owns the merge decision.
+ReviewBot is a Python 3.12+ GitHub Action that reviews pull requests and maintains one comment per PR. It combines deterministic checks with optional OpenRouter inference using `openai/gpt-4.1-nano`. Findings include severity, file, new-file line, a short explanation, and a suggested next step. A human owns the merge decision.
 
 **Live demo:** [ReviewBot PR #1](https://github.com/CaiqueSBrito/ReviewBot/pull/1).
 
@@ -53,19 +53,21 @@ docker run --rm -i -v "$PWD:/work:ro" -w /work reviewbot changes.diff
 
 ## Sample benign PR diff
 
-This harmless example should elicit an AI review because the calculation uses the wrong discount rate for the documented tier; the prompt does not contain a special-case instruction for this example.
+The demo PR uses a whole percentage as a fraction. For a $100 order with a 10% discount, the function returns −$900 instead of $90. In a comparison on this same diff, Gemini 2.5 Flash Lite returned no findings, while GPT-4.1 nano identified the incorrect calculation. This is a single example, not an accuracy estimate.
 
 ```diff
-diff --git a/order_total.py b/order_total.py
---- a/order_total.py
-+++ b/order_total.py
-@@ -1,3 +1,8 @@
-+def total(price, discount_percent):
-+    if discount_percent >= 20:
-+        discount = 0.02
-+    else:
-+        discount = discount_percent / 100
-+    return price * (1 - discount)
+diff --git a/examples/order_total.py b/examples/order_total.py
+--- /dev/null
++++ b/examples/order_total.py
+@@ -0,0 +1,8 @@
++"""Small, intentionally flawed fixture for the ReviewBot demonstration PR."""
++
++
++def discounted_total(prices, discount_percent):
++    """Return the subtotal after applying a percentage discount (10 means 10%)."""
++    subtotal = sum(prices)
++    print(subtotal)
++    return subtotal * (1 - discount_percent)
 ```
 
 ## Limitations
