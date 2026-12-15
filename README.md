@@ -1,6 +1,6 @@
 # ReviewBot
 
-ReviewBot is a Python 3.12+ GitHub Action that reviews pull requests and maintains one comment per PR. It combines deterministic checks with optional OpenRouter inference using `openai/gpt-4.1-nano`. Findings include severity, file, new-file line, a short explanation, and a suggested next step. A human owns the merge decision.
+ReviewBot is a Python 3.12+ GitHub Action that reviews pull requests and maintains one comment per PR. It combines deterministic checks with optional OpenRouter inference using `openai/gpt-4.1-mini`. Findings include severity, file, new-file line, a short explanation, and a suggested next step. A human owns the merge decision.
 
 **Live demo:** [ReviewBot PR #1](https://github.com/CaiqueSBrito/ReviewBot/pull/1).
 
@@ -53,7 +53,7 @@ docker run --rm -i -v "$PWD:/work:ro" -w /work reviewbot changes.diff
 
 ## Sample benign PR diff
 
-The demo PR uses a whole percentage as a fraction. For a $100 order with a 10% discount, the function returns −$900 instead of $90. In a comparison on this same diff, Gemini 2.5 Flash Lite returned no findings, while GPT-4.1 nano identified the incorrect calculation. This is a single example, not an accuracy estimate.
+The demo PR uses a whole percentage as a fraction. For a $100 order with a 10% discount, the function returns −$900 instead of $90. In trials on this diff, Gemini 2.5 Flash Lite missed the bug, and GPT-4.1 nano sometimes suggested returning the discount itself. GPT-4.1 mini suggested `subtotal * (1 - discount_percent / 100)` at a reported cost of $0.0001516 for one review. This is a single example, not an accuracy estimate.
 
 ```diff
 diff --git a/examples/order_total.py b/examples/order_total.py
