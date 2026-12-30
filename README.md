@@ -16,6 +16,27 @@ The demo PR defines `10` as a 10% discount. For a $100 subtotal, the proposed fu
 
 The comment puts high-severity findings first and shows at most 30. Local rules check added lines for debug output (`print` / `console.log`), unresolved `TODO` / `FIXME` markers and bare `except Exception:` handlers. Changed code is never executed or imported.
 
+## Measured accuracy
+
+I wrote 70 small Python diffs: 50 with one labeled defect and 20 correct ones that resemble common mistakes. Each went through the production review functions once, on December 30, 2026, with `openai/gpt-4.1-mini`.
+
+| Mode | Defects found | Correct findings | Clean diffs flagged | Model cost |
+| --- | ---: | ---: | ---: | ---: |
+| Local rules only | 0/50 | 0/4 | 2/20 | $0 |
+| Model only | 46/50 (92%) | 46/49 (94%) | 1/20 | $0.0102 |
+| Rules + model (what the bot posts) | 45/50 (90%) | 45/52 (87%) | 3/20 | $0.0102 |
+
+**The local rules made the combined result slightly worse.** They look for debug output, leftover markers and broad handlers, which none of the labeled defects are. In `defect-31`, a broad-handler warning replaced the model's correct explanation that a failed transfer loses money, because ReviewBot keeps only the rule when both flag the same line. That is a real cost of the precedence rule, left unchanged here so the numbers describe the code that was measured.
+
+A finding counts only if it explains the labeled defect; pointing at the right line with the wrong diagnosis is a false positive. The [verdicts](evaluation/adjudications.json) were AI-assisted, not independently reviewed. The diffs are short, authored and self-contained, so expect lower recall on real pull requests. The 95% interval for the combined recall is 79% to 96%.
+
+```sh
+python -m evaluation.run          # recompute the table from saved responses, offline
+python -m evaluation.run --call   # new paid run; move evaluation/responses.json away first
+```
+
+[Cases](evaluation/cases.py) · [Raw responses](evaluation/responses.json) · [Summary](evaluation/summary.json)
+
 ## Architecture and trust boundaries
 
 1. `CI` tests pull requests with read-only permissions. When CI completes, `review.yml` runs separately via `workflow_run`. It resolves the upstream commit through the GitHub API, skipping draft, closed, stale or ambiguous PRs, and checks the head again before posting.

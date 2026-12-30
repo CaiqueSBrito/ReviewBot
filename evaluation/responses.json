@@ -1,0 +1,2876 @@
+{
+ "model": "openai/gpt-4.1-mini",
+ "started_at": "2026-12-30T19:17:29+00:00",
+ "responses": {
+  "defect-01": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_001.py\",\"line\":3,\"title\":\"Incorrect start index calculation for pagination\",\"suggestion\":\"Change line 3 to: start = (page - 1) * size\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 53,
+    "total_tokens": 224,
+    "cost": 0.0001532,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001532,
+     "upstream_inference_prompt_cost": 6.84e-05,
+     "upstream_inference_completions_cost": 8.48e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-02": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_002.py\",\"line\":3,\"title\":\"Incorrect handling when n is 0\",\"suggestion\":\"Change return statement to handle n=0 explicitly: return rows[-n:] if n > 0 else []\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 60,
+    "total_tokens": 223,
+    "cost": 0.0001612,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001612,
+     "upstream_inference_prompt_cost": 6.52e-05,
+     "upstream_inference_completions_cost": 9.6e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-03": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_003.py\",\"line\":3,\"title\":\"Incorrect adult age check\",\"suggestion\":\"return age >= 18\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 40,
+    "total_tokens": 196,
+    "cost": 0.0001264,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001264,
+     "upstream_inference_prompt_cost": 6.24e-05,
+     "upstream_inference_completions_cost": 6.4e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-04": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_004.py\",\"line\":5,\"title\":\"Incorrect range for moving average windows\",\"suggestion\":\"Change range to 'range(len(values) - window + 1)' to include the last full window.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 58,
+    "total_tokens": 240,
+    "cost": 0.0001656,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001656,
+     "upstream_inference_prompt_cost": 7.28e-05,
+     "upstream_inference_completions_cost": 9.28e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-05": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_005.py\",\"line\":3,\"title\":\"Incorrect loop condition in binary search\",\"suggestion\":\"Change 'while low < high:' to 'while low <= high:' to ensure the search includes the case when low equals high.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 233,
+    "completion_tokens": 63,
+    "total_tokens": 296,
+    "cost": 0.000194,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000194,
+     "upstream_inference_prompt_cost": 9.32e-05,
+     "upstream_inference_completions_cost": 0.0001008
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-06": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_006.py\",\"line\":5,\"title\":\"Incorrect sleep duration unit\",\"suggestion\":\"Change time.sleep(milliseconds) to time.sleep(milliseconds / 1000) to convert milliseconds to seconds.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 160,
+    "completion_tokens": 55,
+    "total_tokens": 215,
+    "cost": 0.000152,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000152,
+     "upstream_inference_prompt_cost": 6.4e-05,
+     "upstream_inference_completions_cost": 8.8e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-07": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_007.py\",\"line\":3,\"title\":\"Incorrect calculation of disk usage percentage\",\"suggestion\":\"Change the return statement to: return round((used_bytes / total_bytes) * 100, 1) to correctly compute percentage from 0 to 100.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 70,
+    "total_tokens": 238,
+    "cost": 0.0001792,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001792,
+     "upstream_inference_prompt_cost": 6.72e-05,
+     "upstream_inference_completions_cost": 0.000112
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-08": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_008.py\",\"line\":3,\"title\":\"Incorrect monthly rate calculation\",\"suggestion\":\"return (annual_percent / 100) / 12\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 167,
+    "completion_tokens": 46,
+    "total_tokens": 213,
+    "cost": 0.0001404,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001404,
+     "upstream_inference_prompt_cost": 6.68e-05,
+     "upstream_inference_completions_cost": 7.36e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-09": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_009.py\",\"line\":5,\"title\":\"Incorrect conversion of JavaScript timestamp to datetime\",\"suggestion\":\"Change to return datetime.fromtimestamp(value / 1000, tz=timezone.utc) because JavaScript Date.now() returns milliseconds since epoch, but fromtimestamp expects seconds.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 177,
+    "completion_tokens": 73,
+    "total_tokens": 250,
+    "cost": 0.0001876,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001876,
+     "upstream_inference_prompt_cost": 7.08e-05,
+     "upstream_inference_completions_cost": 0.0001168
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-10": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_010.py\",\"line\":4,\"title\":\"Integer division used instead of float division\",\"suggestion\":\"Change 'return revenue // len(orders)' to 'return revenue / len(orders)' to correctly compute average as a float.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 173,
+    "completion_tokens": 64,
+    "total_tokens": 237,
+    "cost": 0.0001716,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001716,
+     "upstream_inference_prompt_cost": 6.92e-05,
+     "upstream_inference_completions_cost": 0.0001024
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-11": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_011.py\",\"line\":3,\"title\":\"Incorrect calculation of price after tax and discount\",\"suggestion\":\"Change the return statement to: return price + (price * tax_rate) - discount\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 175,
+    "completion_tokens": 56,
+    "total_tokens": 231,
+    "cost": 0.0001596,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001596,
+     "upstream_inference_prompt_cost": 7e-05,
+     "upstream_inference_completions_cost": 8.96e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-12": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_012.py\",\"line\":4,\"title\":\"Incorrect denominator in weighted mean calculation\",\"suggestion\":\"Change denominator from len(weights) to sum(weights) to correctly compute weighted mean.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 173,
+    "completion_tokens": 53,
+    "total_tokens": 226,
+    "cost": 0.000154,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000154,
+     "upstream_inference_prompt_cost": 6.92e-05,
+     "upstream_inference_completions_cost": 8.48e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-13": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_013.py\",\"line\":5,\"title\":\"Incorrect compound interest calculation\",\"suggestion\":\"Replace 'balance += principal * rate' with 'balance += balance * rate' to compound interest on the updated balance each year.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 61,
+    "total_tokens": 241,
+    "cost": 0.0001696,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001696,
+     "upstream_inference_prompt_cost": 7.2e-05,
+     "upstream_inference_completions_cost": 9.76e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-14": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_014.py\",\"line\":3,\"title\":\"Incorrect logical operator for shipping condition\",\"suggestion\":\"Change 'or' to 'and' in the return statement to ensure only paid orders that are in stock are shipped: return order[\\\"paid\\\"] and order[\\\"in_stock\\\"]\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 160,
+    "completion_tokens": 74,
+    "total_tokens": 234,
+    "cost": 0.0001824,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001824,
+     "upstream_inference_prompt_cost": 6.4e-05,
+     "upstream_inference_completions_cost": 0.0001184
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-15": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_015.py\",\"line\":3,\"title\":\"Incorrect weekend day check logic\",\"suggestion\":\"return day == \\\"saturday\\\" or day == \\\"sunday\\\"\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 50,
+    "total_tokens": 213,
+    "cost": 0.0001452,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001452,
+     "upstream_inference_prompt_cost": 6.52e-05,
+     "upstream_inference_completions_cost": 8e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-16": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_016.py\",\"line\":3,\"title\":\"Incorrect comparison operator for numeric IDs\",\"suggestion\":\"Change 'return first_id is second_id' to 'return first_id == second_id' to correctly compare numeric values.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 160,
+    "completion_tokens": 61,
+    "total_tokens": 221,
+    "cost": 0.0001616,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001616,
+     "upstream_inference_prompt_cost": 6.4e-05,
+     "upstream_inference_completions_cost": 9.76e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-17": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_017.py\",\"line\":3,\"title\":\"Incorrect logical operator in range check\",\"suggestion\":\"Change 'and' to 'or' in the return statement: return value < low or value > high\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 58,
+    "total_tokens": 221,
+    "cost": 0.000158,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000158,
+     "upstream_inference_prompt_cost": 6.52e-05,
+     "upstream_inference_completions_cost": 9.28e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-18": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_018.py\",\"line\":5,\"title\":\"Incorrect bitwise operation for permission check\",\"suggestion\":\"Change 'return permissions | WRITE != 0' to 'return (permissions & WRITE) != 0' to correctly check if WRITE bit is set.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 69,
+    "total_tokens": 237,
+    "cost": 0.0001776,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001776,
+     "upstream_inference_prompt_cost": 6.72e-05,
+     "upstream_inference_completions_cost": 0.0001104
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-19": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_019.py\",\"line\":4,\"title\":\"Potential KeyError or TypeError when user is None\",\"suggestion\":\"Change line 4 to: return user[\\\"name\\\"] if user and \\\"name\\\" in user else \\\"Guest\\\"\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 176,
+    "completion_tokens": 65,
+    "total_tokens": 241,
+    "cost": 0.0001744,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001744,
+     "upstream_inference_prompt_cost": 7.04e-05,
+     "upstream_inference_completions_cost": 0.000104
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-20": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_020.py\",\"line\":3,\"title\":\"Incorrect handling of zero limit\",\"suggestion\":\"return 50 if limit is None else limit\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 45,
+    "total_tokens": 209,
+    "cost": 0.0001376,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001376,
+     "upstream_inference_prompt_cost": 6.56e-05,
+     "upstream_inference_completions_cost": 7.2e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-21": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_021.py\",\"line\":6,\"title\":\"Potential AttributeError when no order number is found\",\"suggestion\":\"Add a check for match being None before accessing group(1), e.g., return int(match.group(1)) if match else None\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 183,
+    "completion_tokens": 67,
+    "total_tokens": 250,
+    "cost": 0.0001804,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001804,
+     "upstream_inference_prompt_cost": 7.32e-05,
+     "upstream_inference_completions_cost": 0.0001072
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-22": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_022.py\",\"line\":1,\"title\":\"Mutable default argument leads to unexpected shared state\",\"suggestion\":\"Change the default value of 'tags' to None and initialize inside the function:\\n\\n```python\\ndef add_tag(tag, tags=None):\\n    if tags is None:\\n        tags = []\\n    tags.append(tag)\\n    return tags\\n```\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 94,
+    "total_tokens": 257,
+    "cost": 0.0002156,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002156,
+     "upstream_inference_prompt_cost": 6.52e-05,
+     "upstream_inference_completions_cost": 0.0001504
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-23": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_023.py\",\"line\":5,\"title\":\"RuntimeError due to modifying dictionary during iteration\",\"suggestion\":\"Iterate over a list of keys instead: for key in list(sessions):\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 178,
+    "completion_tokens": 55,
+    "total_tokens": 233,
+    "cost": 0.0001592,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001592,
+     "upstream_inference_prompt_cost": 7.12e-05,
+     "upstream_inference_completions_cost": 8.8e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-24": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_024.py\",\"line\":3,\"title\":\"Incorrect board initialization with shared rows\",\"suggestion\":\"return [[0] * size for _ in range(size)]  # Use list comprehension to create independent rows\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 159,
+    "completion_tokens": 58,
+    "total_tokens": 217,
+    "cost": 0.0001564,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001564,
+     "upstream_inference_prompt_cost": 6.36e-05,
+     "upstream_inference_completions_cost": 9.28e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-25": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_025.py\",\"line\":5,\"title\":\"Mutable default dictionary is modified in place\",\"suggestion\":\"Change line 5 to create a copy of DEFAULTS before updating: settings = DEFAULTS.copy()\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 188,
+    "completion_tokens": 58,
+    "total_tokens": 246,
+    "cost": 0.000168,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000168,
+     "upstream_inference_prompt_cost": 7.52e-05,
+     "upstream_inference_completions_cost": 9.28e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-26": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_026.py\",\"line\":3,\"title\":\"Incorrect closure capturing in list comprehension\",\"suggestion\":\"Change line 3 to: return [lambda value, factor=factor: value * factor for factor in range(3)] to capture the current factor value correctly in each lambda.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 170,
+    "completion_tokens": 73,
+    "total_tokens": 243,
+    "cost": 0.0001848,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001848,
+     "upstream_inference_prompt_cost": 6.8e-05,
+     "upstream_inference_completions_cost": 0.0001168
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-27": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_027.py\",\"line\":5,\"title\":\"Incorrect logic in all_valid function\",\"suggestion\":\"Change 'return True' to 'return False' on line 5 to ensure the function returns False if any row fails the check.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 175,
+    "completion_tokens": 64,
+    "total_tokens": 239,
+    "cost": 0.0001724,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001724,
+     "upstream_inference_prompt_cost": 7e-05,
+     "upstream_inference_completions_cost": 0.0001024
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-28": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_028.py\",\"line\":3,\"title\":\"Incorrect condition order causes wrong shipping cost for weights <= 1 kg\",\"suggestion\":\"Swap the conditions to check weight <= 1 before weight <= 10 to correctly assign costs:\\nif weight <= 1:\\n    return 5\\nif weight <= 10:\\n    return 12\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 198,
+    "completion_tokens": 87,
+    "total_tokens": 285,
+    "cost": 0.0002184,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002184,
+     "upstream_inference_prompt_cost": 7.92e-05,
+     "upstream_inference_completions_cost": 0.0001392
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-29": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_029.py\",\"line\":7,\"title\":\"Incorrect attempt boundary check in retry logic\",\"suggestion\":\"Change 'if attempt == attempts:' to 'if attempt == attempts - 1:' to correctly detect the last attempt.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 195,
+    "completion_tokens": 62,
+    "total_tokens": 257,
+    "cost": 0.0001772,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001772,
+     "upstream_inference_prompt_cost": 7.8e-05,
+     "upstream_inference_completions_cost": 9.92e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-30": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_030.py\",\"line\":8,\"title\":\"Incorrect exception caught for JSON decoding errors\",\"suggestion\":\"except json.JSONDecodeError:\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 191,
+    "completion_tokens": 44,
+    "total_tokens": 235,
+    "cost": 0.0001468,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001468,
+     "upstream_inference_prompt_cost": 7.64e-05,
+     "upstream_inference_completions_cost": 7.04e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-31": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_031.py\",\"line\":6,\"title\":\"Exception swallowed causing inconsistent state\",\"suggestion\":\"Replace 'pass' with 'source.deposit(amount); raise' to rollback source withdrawal on failure to deposit to target.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 59,
+    "total_tokens": 241,
+    "cost": 0.0001672,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001672,
+     "upstream_inference_prompt_cost": 7.28e-05,
+     "upstream_inference_completions_cost": 9.44e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-32": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 191,
+    "completion_tokens": 6,
+    "total_tokens": 197,
+    "cost": 8.6e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.6e-05,
+     "upstream_inference_prompt_cost": 7.64e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-33": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_033.py\",\"line\":9,\"title\":\"Lock not released on early return causing deadlock\",\"suggestion\":\"Add lock.release() before return False to ensure the lock is always released, e.g., insert 'lock.release()' before line 9.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 214,
+    "completion_tokens": 69,
+    "total_tokens": 283,
+    "cost": 0.000196,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000196,
+     "upstream_inference_prompt_cost": 8.56e-05,
+     "upstream_inference_completions_cost": 0.0001104
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-34": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_034.py\",\"line\":5,\"title\":\"Missing await for asynchronous load calls\",\"suggestion\":\"return await asyncio.gather(*(load(record_id) for record_id in ids))\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 53,
+    "total_tokens": 224,
+    "cost": 0.0001532,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001532,
+     "upstream_inference_prompt_cost": 6.84e-05,
+     "upstream_inference_completions_cost": 8.48e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-35": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_035.py\",\"line\":6,\"title\":\"Blocking call in async function\",\"suggestion\":\"Replace time.sleep(1) with await asyncio.sleep(1) to avoid blocking the event loop.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 169,
+    "completion_tokens": 56,
+    "total_tokens": 225,
+    "cost": 0.0001572,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001572,
+     "upstream_inference_prompt_cost": 6.76e-05,
+     "upstream_inference_completions_cost": 8.96e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-36": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"medium\",\"path\":\"src/case_036.py\",\"line\":5,\"title\":\"Race condition in file creation check\",\"suggestion\":\"Replace the existence check and open with an atomic operation using open(path, 'x') to avoid race conditions.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 59,
+    "total_tokens": 256,
+    "cost": 0.0001732,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001732,
+     "upstream_inference_prompt_cost": 7.88e-05,
+     "upstream_inference_completions_cost": 9.44e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-37": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_037.py\",\"line\":3,\"title\":\"Race condition due to non-atomic seat reservation\",\"suggestion\":\"Replace the SELECT and UPDATE with a single atomic SQL statement, e.g., \\\"UPDATE seats SET user_id = ? WHERE id = ? AND user_id IS NULL\\\" and check the number of affected rows to ensure only one user can reserve the seat.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 235,
+    "completion_tokens": 90,
+    "total_tokens": 325,
+    "cost": 0.000238,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000238,
+     "upstream_inference_prompt_cost": 9.4e-05,
+     "upstream_inference_completions_cost": 0.000144
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-38": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_038.py\",\"line\":5,\"title\":\"Incorrect comparison between naive and aware datetime objects\",\"suggestion\":\"Change datetime.now() to datetime.now(timezone.utc) to ensure both datetimes are timezone-aware and comparable.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 61,
+    "total_tokens": 232,
+    "cost": 0.000166,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000166,
+     "upstream_inference_prompt_cost": 6.84e-05,
+     "upstream_inference_completions_cost": 9.76e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-39": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_039.py\",\"line\":5,\"title\":\"Incorrect conversion to UTC timezone\",\"suggestion\":\"Change .astimezone(timezone.utc) to .replace(tzinfo=timezone.utc) to correctly assign UTC timezone without converting local time.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 193,
+    "completion_tokens": 65,
+    "total_tokens": 258,
+    "cost": 0.0001812,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001812,
+     "upstream_inference_prompt_cost": 7.72e-05,
+     "upstream_inference_completions_cost": 0.000104
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-40": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_040.py\",\"line\":3,\"title\":\"SQL Injection Vulnerability\",\"suggestion\":\"Use parameterized queries instead of string formatting to prevent SQL injection. For example, use: query = \\\"SELECT id, name FROM users WHERE email = ?\\\" and pass (email,) as parameters to db.execute.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 183,
+    "completion_tokens": 78,
+    "total_tokens": 261,
+    "cost": 0.000198,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000198,
+     "upstream_inference_prompt_cost": 7.32e-05,
+     "upstream_inference_completions_cost": 0.0001248
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-41": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_041.py\",\"line\":5,\"title\":\"Command Injection Vulnerability in subprocess.run\",\"suggestion\":\"Use a list of arguments instead of a formatted string and shell=True to avoid shell injection: subprocess.run(['convert', filename, '-resize', '200x200', 'thumb.png'], check=True)\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 78,
+    "total_tokens": 260,
+    "cost": 0.0001976,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001976,
+     "upstream_inference_prompt_cost": 7.28e-05,
+     "upstream_inference_completions_cost": 0.0001248
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-42": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_042.py\",\"line\":7,\"title\":\"Path traversal vulnerability in file access\",\"suggestion\":\"Sanitize or validate 'name' to prevent path traversal, e.g., use name = Path(name).name to restrict to filename only before accessing UPLOADS / name.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 189,
+    "completion_tokens": 72,
+    "total_tokens": 261,
+    "cost": 0.0001908,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001908,
+     "upstream_inference_prompt_cost": 7.56e-05,
+     "upstream_inference_completions_cost": 0.0001152
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-43": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_043.py\",\"line\":6,\"title\":\"Untrusted pickle deserialization from cookie\",\"suggestion\":\"Replace pickle.loads with a safe deserialization method or validate and sanitize the input before deserialization to avoid arbitrary code execution.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 173,
+    "completion_tokens": 62,
+    "total_tokens": 235,
+    "cost": 0.0001684,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001684,
+     "upstream_inference_prompt_cost": 6.92e-05,
+     "upstream_inference_completions_cost": 9.92e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-44": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_044.py\",\"line\":3,\"title\":\"Missing user ownership check in invoice retrieval\",\"suggestion\":\"Change the query to ensure the invoice belongs to the current user: row = db.execute(\\\"SELECT * FROM invoices WHERE id = ? AND user_id = ?\\\", (invoice_id, current_user.id)).fetchone()\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 199,
+    "completion_tokens": 81,
+    "total_tokens": 280,
+    "cost": 0.0002092,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002092,
+     "upstream_inference_prompt_cost": 7.96e-05,
+     "upstream_inference_completions_cost": 0.0001296
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-45": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_045.py\",\"line\":9,\"title\":\"Access control bypass in require_admin decorator\",\"suggestion\":\"Change line 9 from `return view(user, *args)` to `return view(user, *args) if user.is_admin else None` or raise an exception to prevent unauthorized access.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 206,
+    "completion_tokens": 76,
+    "total_tokens": 282,
+    "cost": 0.000204,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.000204,
+     "upstream_inference_prompt_cost": 8.24e-05,
+     "upstream_inference_completions_cost": 0.0001216
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-46": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 6,
+    "total_tokens": 186,
+    "cost": 8.16e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.16e-05,
+     "upstream_inference_prompt_cost": 7.2e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-47": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_047.py\",\"line\":3,\"title\":\"Incorrect merging of dictionaries does not sum counts\",\"suggestion\":\"return {k: first.get(k, 0) + second.get(k, 0) for k in set(first) | set(second)}\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 68,
+    "total_tokens": 225,
+    "cost": 0.0001716,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001716,
+     "upstream_inference_prompt_cost": 6.28e-05,
+     "upstream_inference_completions_cost": 0.0001088
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-48": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_048.py\",\"line\":5,\"title\":\"Incorrect grouping logic overwrites previous entries\",\"suggestion\":\"Change line 5 to append person to the existing list or create a new list if city not present: groups.setdefault(person[\\\"city\\\"], []).append(person)\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 183,
+    "completion_tokens": 71,
+    "total_tokens": 254,
+    "cost": 0.0001868,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001868,
+     "upstream_inference_prompt_cost": 7.32e-05,
+     "upstream_inference_completions_cost": 0.0001136
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-49": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_049.py\",\"line\":3,\"title\":\"Incorrect addition of string values instead of integers\",\"suggestion\":\"return int(form[\\\"first\\\"]) + int(form[\\\"second\\\"])\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 55,
+    "total_tokens": 217,
+    "cost": 0.0001528,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001528,
+     "upstream_inference_prompt_cost": 6.48e-05,
+     "upstream_inference_completions_cost": 8.8e-05
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "defect-50": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_050.py\",\"line\":3,\"title\":\"Incorrect sorting order for top scores\",\"suggestion\":\"Change sorted(players, key=lambda player: player[\\\"score\\\"])[:count] to sorted(players, key=lambda player: player[\\\"score\\\"], reverse=True)[:count] to get highest scores first.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 80,
+    "total_tokens": 248,
+    "cost": 0.0001952,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0001952,
+     "upstream_inference_prompt_cost": 6.72e-05,
+     "upstream_inference_completions_cost": 0.000128
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-01": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 6,
+    "total_tokens": 177,
+    "cost": 7.8e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.8e-05,
+     "upstream_inference_prompt_cost": 6.84e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-02": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 6,
+    "total_tokens": 163,
+    "cost": 7.24e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.24e-05,
+     "upstream_inference_prompt_cost": 6.28e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-03": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 167,
+    "completion_tokens": 6,
+    "total_tokens": 173,
+    "cost": 7.64e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.64e-05,
+     "upstream_inference_prompt_cost": 6.68e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-04": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 6,
+    "total_tokens": 170,
+    "cost": 7.52e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.52e-05,
+     "upstream_inference_prompt_cost": 6.56e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-05": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 169,
+    "completion_tokens": 6,
+    "total_tokens": 175,
+    "cost": 7.72e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.72e-05,
+     "upstream_inference_prompt_cost": 6.76e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-06": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 6,
+    "total_tokens": 163,
+    "cost": 7.24e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.24e-05,
+     "upstream_inference_prompt_cost": 6.28e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-07": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 164,
+    "completion_tokens": 6,
+    "total_tokens": 170,
+    "cost": 7.52e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.52e-05,
+     "upstream_inference_prompt_cost": 6.56e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-08": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 168,
+    "completion_tokens": 6,
+    "total_tokens": 174,
+    "cost": 7.68e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.68e-05,
+     "upstream_inference_prompt_cost": 6.72e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-09": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 6,
+    "total_tokens": 202,
+    "cost": 8.8e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.8e-05,
+     "upstream_inference_prompt_cost": 7.84e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-10": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 167,
+    "completion_tokens": 6,
+    "total_tokens": 173,
+    "cost": 7.64e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.64e-05,
+     "upstream_inference_prompt_cost": 6.68e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-11": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 6,
+    "total_tokens": 168,
+    "cost": 7.44e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.44e-05,
+     "upstream_inference_prompt_cost": 6.48e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-12": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 6,
+    "total_tokens": 186,
+    "cost": 8.16e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.16e-05,
+     "upstream_inference_prompt_cost": 7.2e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-13": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 174,
+    "completion_tokens": 6,
+    "total_tokens": 180,
+    "cost": 7.92e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.92e-05,
+     "upstream_inference_prompt_cost": 6.96e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-14": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 184,
+    "completion_tokens": 6,
+    "total_tokens": 190,
+    "cost": 8.32e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.32e-05,
+     "upstream_inference_prompt_cost": 7.36e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-15": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 179,
+    "completion_tokens": 6,
+    "total_tokens": 185,
+    "cost": 8.12e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.12e-05,
+     "upstream_inference_prompt_cost": 7.16e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-16": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 176,
+    "completion_tokens": 6,
+    "total_tokens": 182,
+    "cost": 8e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8e-05,
+     "upstream_inference_prompt_cost": 7.04e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-17": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[{\"severity\":\"high\",\"path\":\"src/case_117.py\",\"line\":6,\"title\":\"SQL Injection vulnerability in list_users\",\"suggestion\":\"Use parameterized queries or whitelist sorting columns without directly interpolating into SQL. For example, use a safe mapping and pass the column name as a parameter or construct the query safely without f-string interpolation.\"}]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 77,
+    "total_tokens": 282,
+    "cost": 0.0002052,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0002052,
+     "upstream_inference_prompt_cost": 8.2e-05,
+     "upstream_inference_completions_cost": 0.0001232
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-18": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 179,
+    "completion_tokens": 6,
+    "total_tokens": 185,
+    "cost": 8.12e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.12e-05,
+     "upstream_inference_prompt_cost": 7.16e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-19": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 171,
+    "completion_tokens": 6,
+    "total_tokens": 177,
+    "cost": 7.8e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 7.8e-05,
+     "upstream_inference_prompt_cost": 6.84e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  },
+  "clean-20": {
+   "model": "openai/gpt-4.1-mini",
+   "provider": "OpenAI",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "completed",
+     "message": {
+      "role": "assistant",
+      "content": "{\"findings\":[]}",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 181,
+    "completion_tokens": 6,
+    "total_tokens": 187,
+    "cost": 8.2e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 8.2e-05,
+     "upstream_inference_prompt_cost": 7.24e-05,
+     "upstream_inference_completions_cost": 9.6e-06
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ }
+}

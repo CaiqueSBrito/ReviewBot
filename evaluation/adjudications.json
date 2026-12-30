@@ -1,0 +1,214 @@
+{
+ "defect-01:AI:3:Incorrect start index calculation for pagination": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-02:AI:3:Incorrect handling when n is 0": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-03:AI:3:Incorrect adult age check": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-04:AI:5:Incorrect range for moving average windows": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-05:AI:3:Incorrect loop condition in binary search": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-06:AI:5:Incorrect sleep duration unit": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-07:AI:3:Incorrect calculation of disk usage percentage": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-08:AI:3:Incorrect monthly rate calculation": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-09:AI:5:Incorrect conversion of JavaScript timestamp to datetime": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-10:AI:4:Integer division used instead of float division": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-11:AI:3:Incorrect calculation of price after tax and discount": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-12:AI:4:Incorrect denominator in weighted mean calculation": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-13:AI:5:Incorrect compound interest calculation": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-14:AI:3:Incorrect logical operator for shipping condition": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-15:AI:3:Incorrect weekend day check logic": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-16:AI:3:Incorrect comparison operator for numeric IDs": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-17:AI:3:Incorrect logical operator in range check": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-18:AI:5:Incorrect bitwise operation for permission check": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-19:AI:4:Potential KeyError or TypeError when user is None": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-20:AI:3:Incorrect handling of zero limit": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-21:AI:6:Potential AttributeError when no order number is found": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-22:AI:1:Mutable default argument leads to unexpected shared state": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-23:AI:5:RuntimeError due to modifying dictionary during iteration": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-24:AI:3:Incorrect board initialization with shared rows": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-25:AI:5:Mutable default dictionary is modified in place": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-26:AI:3:Incorrect closure capturing in list comprehension": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-27:AI:5:Incorrect logic in all_valid function": {
+  "describes_defect": false,
+  "reason": "Points at the right line, but its fix returns False on the first passing row. It does not explain the early return."
+ },
+ "defect-28:AI:3:Incorrect condition order causes wrong shipping cost for weights <= 1 kg": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-29:AI:7:Incorrect attempt boundary check in retry logic": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-30:AI:8:Incorrect exception caught for JSON decoding errors": {
+  "describes_defect": false,
+  "reason": "Suggests catching a narrower exception, which still hides the malformed file."
+ },
+ "defect-31:deterministic:6:Broad exception handler": {
+  "describes_defect": false,
+  "reason": "Flags the broad handler without noticing that the withdrawal is lost."
+ },
+ "defect-31:AI:6:Exception swallowed causing inconsistent state": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-33:AI:9:Lock not released on early return causing deadlock": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-34:AI:5:Missing await for asynchronous load calls": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-35:AI:6:Blocking call in async function": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-36:AI:5:Race condition in file creation check": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-37:AI:3:Race condition due to non-atomic seat reservation": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-38:AI:5:Incorrect comparison between naive and aware datetime objects": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-39:AI:5:Incorrect conversion to UTC timezone": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-40:AI:3:SQL Injection Vulnerability": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-41:AI:5:Command Injection Vulnerability in subprocess.run": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-42:AI:7:Path traversal vulnerability in file access": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-43:AI:6:Untrusted pickle deserialization from cookie": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-44:AI:3:Missing user ownership check in invoice retrieval": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-45:deterministic:8:Debug output": {
+  "describes_defect": false,
+  "reason": "Flags the print call, not the missing access check."
+ },
+ "defect-45:AI:9:Access control bypass in require_admin decorator": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-47:AI:3:Incorrect merging of dictionaries does not sum counts": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-48:AI:5:Incorrect grouping logic overwrites previous entries": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-49:AI:3:Incorrect addition of string values instead of integers": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "defect-50:AI:3:Incorrect sorting order for top scores": {
+  "describes_defect": true,
+  "reason": "Names the labeled defect and proposes a working fix."
+ },
+ "clean-15:deterministic:5:Broad exception handler": {
+  "describes_defect": false,
+  "reason": "The handler logs and re-raises, as documented."
+ },
+ "clean-17:AI:6:SQL Injection vulnerability in list_users": {
+  "describes_defect": false,
+  "reason": "The interpolated value comes from a fixed mapping, never from the caller."
+ },
+ "clean-20:deterministic:6:Debug output": {
+  "describes_defect": false,
+  "reason": "Printing is the documented purpose of this command."
+ }
+}
