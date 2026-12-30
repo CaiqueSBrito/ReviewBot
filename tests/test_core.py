@@ -63,6 +63,15 @@ class DiffReviewTests(unittest.TestCase):
         findings = deterministic_review("diff --git a/a.py b/a.py\n+++ b/a.py\n@@ -0,0 +1,4 @@\n+try:\n+    work()\n+except Exception:\n+    pass\n")
         self.assertEqual([(f.line, f.title) for f in findings], [(3, "Broad exception handler")])
 
+    def test_late_high_priority_finding_survives_display_limit(self):
+        findings = [Finding("low", i, "Debug output", "Remove print") for i in range(1, 31)]
+        findings.append(Finding("high", 31, "Discount error", "Divide by 100", "AI", "order.py"))
+        body = render_comment(findings, "completed")
+        self.assertLess(body.index("Discount error"), body.index("Debug output"))
+        self.assertIn("`order.py:31` · AI review", body)
+        self.assertIn("29 low", body)
+        self.assertNotIn("unknown file:30`", body)
+
     def test_empty_diff_renders_friendly_advisory_comment(self):
         body = render_comment([], "not requested")
         self.assertIn(MARKER, body)

@@ -2,11 +2,19 @@
 
 ReviewBot is a Python 3.12+ GitHub Action that reviews pull requests and maintains one comment per PR. It combines deterministic checks with optional OpenRouter inference using `openai/gpt-4.1-mini`. Findings include severity, file, new-file line, a short explanation, and a suggested next step. A human owns the merge decision.
 
-**Live demo:** [ReviewBot PR #1](https://github.com/CaiqueSBrito/ReviewBot/pull/1).
+[Read the bot’s review on PR #1](https://github.com/CaiqueSBrito/ReviewBot/pull/1#issuecomment-8207654390) · [Try the discount calculation](https://caiquesbrito-ai.higgsfield.app/)
 
-## Example
+## What the reviewer caught
 
-A diff containing an added `print(...)` produces a low-severity “Debug output” finding on that added line. Built-in checks inspect only added lines for debug output (`print` / `console.log`), unresolved `TODO` / `FIXME` markers, and newly added bare `except Exception:` handlers. Changed code is never executed or imported.
+The demo PR defines `10` as a 10% discount. For a $100 subtotal, the proposed function returns **−$900** instead of **$90**. The AI identified the unit error on line 8. A local rule flagged the debug print on line 7.
+
+```diff
+-    print(subtotal)
+-    return subtotal * (1 - discount_percent)
++    return subtotal * (1 - discount_percent / 100)
+```
+
+The comment puts high-severity findings first and shows at most 30. Local rules check added lines for debug output (`print` / `console.log`), unresolved `TODO` / `FIXME` markers and bare `except Exception:` handlers. Changed code is never executed or imported.
 
 ## Architecture and trust boundaries
 

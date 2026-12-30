@@ -178,17 +178,26 @@ def _plain(value: Any, limit: int) -> str:
 
 
 def render_comment(findings: list[Finding], ai_status: str) -> str:
+    priority = ("high", "medium", "low")
+    visible = sorted(findings, key=lambda f: priority.index(f.severity))[:MAX_FINDINGS]
     lines = [MARKER, "## ReviewBot", ""]
-    if not findings:
+    if not visible:
         lines.append("No actionable findings from the enabled checks.")
     else:
-        lines.append("Actionable findings (severity · file · added line · source):")
-        lines.append("")
-        for f in findings[:MAX_FINDINGS]:
-            # Code spans preserve filename punctuation, including underscores.
+        counts = [f"**{count} {level}**" for level in priority
+                  if (count := sum(f.severity == level for f in visible))]
+        lines.append(" · ".join(counts))
+        if len(findings) > len(visible):
+            lines.append(f"\nShowing the {len(visible)} highest-priority findings.")
+        for f in visible:
             path = re.sub(r"[`\r\n]", " ", f.path or "unknown file")[:150]
-            lines.append(f"- **{f.severity.upper()}** · `{path}:{f.line}` · {f.source}: **{_plain(f.title, 100)}** — {_plain(f.suggestion, 500)}")
-    lines += ["", f"AI review: {ai_status}. Deterministic checks run locally; this is advisory and requires human review."]
+            source = "AI review" if f.source == "AI" else "Local rule"
+            lines.extend([
+                "", f"### {f.severity.upper()} · {_plain(f.title, 100)}",
+                f"`{path}:{f.line}` · {source}", "",
+                f"**Suggested change:** {_plain(f.suggestion, 500)}",
+            ])
+    lines += ["", "---", f"AI review: {ai_status}. This is advisory and requires human review."]
     return "\n".join(lines)
 
 
@@ -250,7 +259,7 @@ def run_github() -> int:
             ai_status = f"unavailable; deterministic checks only ({reason})"
     elif diff.strip() and run.get("head_repository", {}).get("full_name") != repo:
         ai_status = "skipped for fork PR (deterministic checks only)"
-    findings = _dedupe(findings)[:MAX_FINDINGS]
+    findings = _dedupe(findings)
     latest = _http_json(f"{api_url}/repos/{repo}/pulls/{number}", token)
     if _current_pr([latest], repo, sha) == number:
         upsert_comment(api_url, token, repo, number, render_comment(findings, ai_status))
